@@ -50,3 +50,15 @@ docker compose down
 - `scripts/` — кроссплатформенные точки входа для локальных проверок.
 - `dbt/` — dbt-модели, материализуемые во внешние Parquet-файлы SeaweedFS.
 - `infra/` — место для инфраструктурных материалов следующих лабораторных работ.
+
+## Статус работы
+
+Проект: углеродоёмкость электроэнергии и структура генерации в европейских странах (OWID Energy).
+
+- [x] ЛР1: Project Brief — `docs/project_brief.md`
+- [x] ЛР2: Ingestion и слой raw — `airflow/dags/ingest_raw.py`, `airflow/dags/ingest_european_countries.py`
+- [x] ЛР3: Профилирование и качество данных — `notebooks/profile_quality.ipynb`, `docs/data_quality_report.md`
+- [x] ЛР4: Аналитическая витрина `country_years` — `notebooks/build_mart.ipynb`, `docs/mart.md`
+- [x] ЛР5: Расчёт метрик — `notebooks/calculate_metrics.ipynb`, `docs/metrics.md`
+- [x] ЛР6: Документирование контура — `docs/lineage.md`
+
