@@ -22,6 +22,7 @@ x-airflow-common: &airflow-common
     - ./config:/opt/airflow/project/config:ro
     - ./dbt:/opt/airflow/project/dbt:ro
     - ./src:/opt/airflow/project/src:ro
+    - ./data/source:/opt/airflow/project/data/source:ro
     - airflow-logs:/opt/airflow/logs
   user: "${AIRFLOW_UID:-50000}:0"
 
