@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Неизменяемые снимки данных по углеродоёмкости и долям генерации за одну дату загрузки.
+    tables:
+      - name: owid-energy-data
+        identifier: owid-energy-data
+        tags: [raw]
+        description: >
+          Сырые записи по странам и годам: углеродоёмкость электроэнергетики
+          и доли источников генерации. Один снимок на дату загрузки.
+        config:
+          meta:
+            external_location: >
+                read_csv_auto('s3://raw/owid_energy/ingested_on={{ var("source_ingested_on") }}/*.csv',
+                header = true, hive_partitioning = true)
+      - name: european_countries
+        identifier: european_countries
+        tags: [raw]
+        description: Справочник европейских стран (iso_code, country_name).
+        config:
+          meta:
+            external_location: >
+              read_csv_auto('s3://raw/european_countries/ingested_on={{ var("source_ingested_on") }}/*.csv',
+              header = true, hive_partitioning = false)
