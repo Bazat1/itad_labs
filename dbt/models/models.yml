@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: staging
+    description: Записи OWID Energy, которые прошли критические правила ЛР № 3.
+    columns:
+      - name: country
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+  - name: european_countries
+    description: Справочник европейских стран.
+    columns:
+      - name: iso_code
+        data_tests: [not_null, unique]
+      - name: country_name
+        data_tests: [not_null]
+  - name: quarantine
+    description: Одна строка на исключённую запись с указанием всех её причин.
+  - name: overall_metrics
+    description: Итоги по всем странам и годам целевого периода.
+  - name: source_metrics
+    description: Метрики по доминирующему источнику с долей от общего числа наблюдений.
+  - name: source_year_metrics
+    description: Метрики в разрезе доминирующего источника и года.
+  - name: source_year_totals
+    description: Сводка по доминирующему источнику из source_year_metrics.
+  - name: country_year_values
+    description: Отдельные значения углеродоёмкости и доли ВИЭ для анализа связи.
